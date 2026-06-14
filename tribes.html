@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peoples of the Plateau — Mambilla Royal House</title>
+    <meta name="description" content="The ethnic groups and peoples of the Mambilla plateau — their origins, customs, and place in the life of the highlands.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Tribe nav sidebar ── */
+        .tribes-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .tribe-nav {
+            position: sticky;
+            top: 100px;
+        }
+
+        .tribe-nav p {
+            font-family: var(--font-label);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--moss);
+            margin-bottom: 1.2rem;
+        }
+
+        .tribe-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .tribe-nav a {
+            display: block;
+            padding: 0.7rem 1rem;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            text-decoration: none;
+            border-left: 2px solid rgba(30,61,47,0.12);
+            transition: all 0.25s;
+        }
+
+        .tribe-nav a:hover,
+        .tribe-nav a.active {
+            color: var(--forest);
+            border-left-color: var(--brass);
+            padding-left: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* ── Tribe entry ── */
+        .tribe-entry {
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(30,61,47,0.1);
+            scroll-margin-top: 100px;
+        }
+
+        .tribe-entry:last-child { border-bottom: none; }
+
+        .tribe-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-bottom: 2.4rem;
+            flex-wrap: wrap;
+        }
+
+        .tribe-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--parchment);
+        }
+
+        .badge-forest  { background: var(--forest); }
+        .badge-moss    { background: var(--moss); }
+        .badge-clay    { background: var(--clay); }
+        .badge-brass   { background: var(--brass); color: var(--forest-deep); }
+        .badge-deep    { background: var(--forest-deep); }
+        .badge-mosslt  { background: var(--moss-light); color: var(--forest-deep); }
+
+        .tribe-title { flex: 1; }
+        .tribe-title h2 { margin-bottom: 0.3rem; }
+        .tribe-title .also-known {
+            font-size: 0.88rem;
+            color: var(--moss);
+            font-style: italic;
+        }
+
+        .tribe-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1.6rem 0;
+        }
+
+        .tribe-tag {
+            font-family: var(--font-label);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid rgba(30,61,47,0.22);
+            border-radius: 999px;
+            color: var(--ink-soft);
+        }
+
+        .tribe-body p {
+            margin-bottom: 1.2rem;
+            line-height: 1.85;
+        }
+
+        .tribe-callout {
+            background: var(--mist);
+            border-left: 3px solid var(--brass);
+            padding: 1.4rem 1.8rem;
+            margin: 2rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .tribe-callout p {
+            font-style: italic;
+            color: var(--forest);
+            margin: 0;
+            font-size: 1.02rem;
+        }
+
+        .tribe-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            margin: 2.4rem 0;
+        }
+
+        .tribe-fact {
+            padding: 1.4rem;
+            background: var(--mist);
+            border-radius: var(--radius);
+        }
+
+        .tribe-fact .fact-label {
+            font-family: var(--font-label);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--moss);
+            margin-bottom: 0.5rem;
+        }
+
+        .tribe-fact .fact-val {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--forest-deep);
+        }
+
+        @media (max-width: 900px) {
+            .tribes-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .tribe-nav {
+                position: static;
+                overflow-x: auto;
+            }
+            .tribe-nav ul {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+            }
+            .tribe-nav a {
+                border-left: none;
+                border-bottom: 2px solid rgba(30,61,47,0.12);
+                padding: 0.5rem 0.8rem;
+                white-space: nowrap;
+            }
+            .tribe-nav a:hover,
+            .tribe-nav a.active {
+                padding-left: 0.8rem;
+                border-bottom-color: var(--brass);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg class="crest" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs><clipPath id="cc0"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+                    <circle cx="24" cy="24" r="22" fill="#14271C"/>
+                    <g clip-path="url(#cc0)">
+                        <path d="M2 30 C10 24,18 29,24 24 C30 19,38 27,46 22 L46 48 L2 48 Z" fill="#4F7A5B"/>
+                        <path d="M2 35 C10 31,18 35,24 32 C30 29,38 34,46 30 L46 48 L2 48 Z" fill="#8AAE93" opacity="0.85"/>
+                    </g>
+                    <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+                    <circle cx="24" cy="12" r="2.6" fill="#E6CD8E"/>
+                    <path d="M24 6 L24 9 M24 15 L24 18 M17 12 L20 12 M28 12 L31 12" stroke="#E6CD8E" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">
+                    <strong>Mambilla Royal House</strong>
+                    <span>Gembu · Taraba State</span>
+                </span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="culture.html">Culture</a></li>
+                <li><a href="tribes.html" class="active">Peoples</a></li>
+                <li><a href="palace-history.html">Palace History</a></li>
+                <li><a href="events.html">Calendar</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="btn btn-primary">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <svg class="terrace-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inset:0;">
+            <defs>
+                <linearGradient id="skyT" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2A3F30"/>
+                    <stop offset="1" stop-color="#0E1A14"/>
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#skyT)"/>
+            <path d="M0,520 C260,480 520,545 780,485 C1020,430 1260,520 1440,475 L1440,900 L0,900 Z" fill="#345544" opacity="0.6"/>
+            <path d="M0,615 C310,575 590,635 850,580 C1090,530 1325,605 1440,570 L1440,900 L0,900 Z" fill="#2C4A39" opacity="0.78"/>
+            <path d="M0,710 C360,670 660,720 960,670 C1190,630 1350,675 1440,652 L1440,900 L0,900 Z" fill="#1E3426" opacity="0.9"/>
+            <path d="M0,800 C410,768 715,808 1035,768 C1230,742 1368,770 1440,754 L1440,900 L0,900 Z" fill="#14261C"/>
+        </svg>
+        <div class="page-hero-content">
+            <p class="eyebrow">The Mambilla Plateau</p>
+            <h1>Peoples of the Highland</h1>
+            <p>The Mambilla plateau is home to one of Nigeria's most diverse concentrations of ethnic groups — a mosaic of languages, customs, and histories shaped by altitude, agriculture, and centuries of coexistence.</p>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section>
+        <div class="section-head reveal">
+            <p class="eyebrow">A Shared Plateau</p>
+            <h2>Many peoples, one highland</h2>
+            <p style="margin-top:1.2rem;">At 1,600 metres above sea level, the Mambilla plateau has long attracted settlers, herders, and traders drawn by its cool climate, fertile land, and relative isolation. What emerged over centuries is a constellation of distinct peoples who, despite speaking different languages and observing different customs, share a common geography — and, increasingly, a common future.</p>
+        </div>
+    </section>
+
+    <!-- TRIBES LAYOUT -->
+    <section style="padding-top:0;">
+        <div class="tribes-layout">
+
+            <!-- Sticky navigation -->
+            <nav class="tribe-nav reveal" aria-label="Jump to tribe">
+                <p>Jump to</p>
+                <ul>
+                    <li><a href="#mambilla">The Mambilla</a></li>
+                    <li><a href="#fulani">Fulani</a></li>
+                    <li><a href="#kaka">Kaka</a></li>
+                    <li><a href="#ndoro">Ndoro</a></li>
+                    <li><a href="#suga">Suga</a></li>
+                    <li><a href="#vomni">Vomni</a></li>
+                    <li><a href="#tiv">Tiv settlers</a></li>
+                    <li><a href="#other">Other groups</a></li>
+                </ul>
+            </nav>
+
+            <!-- Tribe entries -->
+            <div>
+
+                <!-- 1. MAMBILLA -->
+                <div class="tribe-entry reveal" id="mambilla">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-forest">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M5 18l1-8 3.5 4 3.5-7 3.5 7 3.5-4 1 8"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The Host People</p>
+                            <h2>The Mambilla</h2>
+                            <p class="also-known">Also: Norr, Tagbo, Tungbo</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Indigenous</span>
+                        <span class="tribe-tag">Adamawa–Ubangi language family</span>
+                        <span class="tribe-tag">Agriculturalist</span>
+                        <span class="tribe-tag">Gembu district</span>
+                    </div>
+
+                    <div class="tribe-facts">
+                        <div class="tribe-fact">
+                            <p class="fact-label">Language family</p>
+                            <p class="fact-val">Mambiloid</p>
+                        </div>
+                        <div class="tribe-fact">
+                            <p class="fact-label">Primary settlements</p>
+                            <p class="fact-val">Gembu, Kakara, Warwar</p>
+                        </div>
+                        <div class="tribe-fact">
+                            <p class="fact-label">Traditional economy</p>
+                            <p class="fact-val">Mixed farming, cattle</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>The Mambilla people are the plateau's original and largest indigenous group — the people from whom the plateau, the chiefdom, and the Royal House take their name. Their oral histories trace settlement on the plateau to a time long before the arrival of colonial surveyors or neighbouring migrations, placing their ancestors among the first to cultivate the highland's rich volcanic soils.</p>
+                        <p>Known by various names — Norr in their own language, Tagbo or Tungbo in older ethnographic literature — the Mambilla are predominantly agriculturalists, cultivating sorghum, millet, maize, and, in more recent generations, tea and Irish potatoes on terraced hillside farms. Cattle ownership carries significant social prestige, and the management of grazing rights has historically been a central concern of the chieftaincy.</p>
+                        <div class="tribe-callout">
+                            <p>"The plateau did not make us — we made the plateau. Every terrace you see on these hills was cut by the hands of our grandmothers and grandfathers." — Elder, Gembu district</p>
+                        </div>
+                        <p>Socially, the Mambilla organise around patrilineal clans, with age-grade systems playing an important role in community governance at the village level. The chieftaincy structure, formalised under British indirect rule in the early twentieth century, built on existing authority structures rather than replacing them — a fact that gives the Royal House unusual legitimacy as both a traditional and administrative institution.</p>
+                        <p>[Placeholder: add further detail on clan names, settlement founding narratives, pre-colonial governance, and specific cultural markers such as burial rites, initiation, and marriage customs.]</p>
+                    </div>
+                </div>
+
+                <!-- 2. FULANI -->
+                <div class="tribe-entry reveal" id="fulani">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-clay">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c-2-3 0-6 2-5-1 2 0 4 1 5M18 10c2-3 0-6-2-5 1 2 0 4-1 5"/><circle cx="12" cy="13" r="5"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The Pastoralists</p>
+                            <h2>Fulani (Mbororo)</h2>
+                            <p class="also-known">Also: Fula, Fulɓe, Cattle Fulani</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Pastoral</span>
+                        <span class="tribe-tag">Atlantic–Congo language family</span>
+                        <span class="tribe-tag">Transhumant herders</span>
+                        <span class="tribe-tag">Plateau-wide</span>
+                    </div>
+
+                    <div class="tribe-facts">
+                        <div class="tribe-fact">
+                            <p class="fact-label">Language</p>
+                            <p class="fact-val">Fulfulde</p>
+                        </div>
+                        <div class="tribe-fact">
+                            <p class="fact-label">Economy</p>
+                            <p class="fact-val">Cattle herding</p>
+                        </div>
+                        <div class="tribe-fact">
+                            <p class="fact-label">Settlement pattern</p>
+                            <p class="fact-val">Seasonal camps, some settled</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>The Mbororo Fulani — the pastoral branch of the wider Fulani nation — arrived on the Mambilla plateau in significant numbers during the nineteenth and early twentieth centuries, drawn by the cool highland climate and extensive grasslands ideal for their large Zebu cattle herds. Unlike the settled Fulani of the Nigerian lowlands, the Mbororo traditionally practise transhumance, moving their herds between dry-season valleys and wet-season upland pastures.</p>
+                        <p>Their relationship with the Mambilla people has been one of the defining dynamics of plateau life — sometimes complementary (exchanging milk and meat for grain and labour), sometimes contested over grazing boundaries and farmland. The chieftaincy has historically served as an arbiter in these relationships, and managing farmer-herder coexistence remains one of the council's most significant ongoing responsibilities.</p>
+                        <div class="tribe-callout">
+                            <p>"Our cattle know every path on this plateau. We have walked these hills for five generations — this land is in our feet as much as it is in the farmer's hands."</p>
+                        </div>
+                        <p>Culturally, Mbororo identity is inseparable from cattle. Wealth, marriage, and social standing are all measured in herd size. Their material culture — elaborately embroidered robes, brass jewellery, calabash decoration — is among the most visually distinctive on the plateau.</p>
+                        <p>[Placeholder: add detail on specific Mbororo clan groups present on the plateau, historical arrival routes, relationship with the Lamido system and the Royal House, and examples of cultural exchange with Mambilla neighbours.]</p>
+                    </div>
+                </div>
+
+                <!-- 3. KAKA -->
+                <div class="tribe-entry reveal" id="kaka">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-moss">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The River Valley People</p>
+                            <h2>Kaka</h2>
+                            <p class="also-known">Also: Kako, Yamba</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Indigenous</span>
+                        <span class="tribe-tag">Bantoid language group</span>
+                        <span class="tribe-tag">Agriculturalist</span>
+                        <span class="tribe-tag">Eastern plateau edge</span>
+                    </div>
+
+                    <div class="tribe-facts">
+                        <div class="tribe-fact">
+                            <p class="fact-label">Language</p>
+                            <p class="fact-val">Yamba / Kaka</p>
+                        </div>
+                        <div class="tribe-fact">
+                            <p class="fact-label">Settlements</p>
+                            <p class="fact-val">Sop, Ntem area</p>
+                        </div>
+                        <div class="tribe-fact">
+                            <p class="fact-label">Known for</p>
+                            <p class="fact-val">Ironwork, weaving</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>The Kaka (or Kako) people occupy the eastern margins of the plateau and the river valleys that descend toward the Cameroon border, making them a cultural and geographical bridge between the Nigerian highlands and the broader Adamawa plateau world. Their language belongs to the Bantoid branch of the Niger-Congo family, distinguishing them linguistically from their Mambiloid neighbours.</p>
+                        <p>Historically, the Kaka were noted ironworkers and skilled weavers, and their trade goods — particularly iron hoes and textiles — gave them an important economic role in the plateau's pre-colonial exchange networks. This craft tradition, while diminished by industrial imports, is still maintained by some households and is celebrated as part of the plateau's intangible cultural heritage.</p>
+                        <p>[Placeholder: add founding narratives, clan structure, ceremonial life, relationship to the Mambilla chieftaincy, and contemporary community presence.]</p>
+                    </div>
+                </div>
+
+                <!-- 4. NDORO -->
+                <div class="tribe-entry reveal" id="ndoro">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-deep">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7l8-4 8 4v12"/><path d="M4 19h16M9 19v-6h6v6"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The Northern Plateau</p>
+                            <h2>Ndoro</h2>
+                            <p class="also-known">Also: Ndorwa</p>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Indigenous</span>
+                        <span class="tribe-tag">Mambiloid languages</span>
+                        <span class="tribe-tag">Northern plateau zone</span>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>The Ndoro occupy the northern reaches of the plateau, where the highland begins to descend toward the Benue valley. Though closely related linguistically to the Mambilla proper, they maintain a distinct identity expressed through their own dialect, ceremonial calendar, and clan system.</p>
+                        <p>Their location on the plateau's edge historically made the Ndoro important intermediaries between highland and lowland worlds — trading highland produce for goods unavailable at altitude, and serving as guides and porters along the descent routes that connected Gembu to markets further north.</p>
+                        <p>[Placeholder: add specific Ndoro origin narratives, village structure, relationship with the chieftaincy, and notable cultural markers.]</p>
+                    </div>
+                </div>
+
+                <!-- 5. SUGA -->
+                <div class="tribe-entry reveal" id="suga">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-brass">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-3 7-7 7-11a7 7 0 0 0-14 0c0 4 3 8 7 11Z"/><path d="M12 11V6"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The Highland Farmers</p>
+                            <h2>Suga</h2>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Indigenous</span>
+                        <span class="tribe-tag">Mambiloid language group</span>
+                        <span class="tribe-tag">Central plateau</span>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>The Suga are among the less numerically dominant but culturally distinct peoples of the central plateau. Like the Mambilla proper, they are primarily agriculturalists, and their farming settlements are characterised by compact hilltop villages surrounded by terraced farmland — a landscape feature that has defined the visual identity of the plateau for generations.</p>
+                        <p>The Suga share many cultural practices with the Mambilla, including age-grade governance structures and similar ceremonial cycles, but their language, while mutually intelligible with Mambilla in some varieties, preserves enough distinct vocabulary and tone patterns to mark them as a separate ethnolinguistic community.</p>
+                        <p>[Placeholder: add founding narratives, inter-group marriages and alliances with Mambilla clans, specific ceremonies, and contemporary population centres.]</p>
+                    </div>
+                </div>
+
+                <!-- 6. VOMNI -->
+                <div class="tribe-entry reveal" id="vomni">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-mosslt">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14.5 14.2c2.3.4 4.5 2.1 4.5 5.8"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The Western Communities</p>
+                            <h2>Vomni</h2>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Indigenous</span>
+                        <span class="tribe-tag">Western plateau zone</span>
+                        <span class="tribe-tag">Mixed farming community</span>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>The Vomni communities occupy the western fringe of the plateau, where the highlands begin their long descent toward the Taraba River valley. Their position has historically shaped a distinct character: simultaneously part of the highland world and connected to the lowland economies below.</p>
+                        <p>Their oral histories record complex relationships with both the Mambilla chieftaincy to the east and with lowland polities to the west, and their ceremonies often reflect this dual orientation — drawing on highland traditions of farming and communal governance while incorporating elements absorbed through generations of lowland trade.</p>
+                        <p>[Placeholder: add origin stories, clan structure, relationship with the Royal House, notable ceremonial practices, and present-day settlements.]</p>
+                    </div>
+                </div>
+
+                <!-- 7. TIV -->
+                <div class="tribe-entry reveal" id="tiv">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-forest">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 6-7 9-7s7 3 9 7c-2 4-6 7-9 7s-7-3-9-7Z"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">More Recent Settlers</p>
+                            <h2>Tiv Settlers</h2>
+                        </div>
+                    </div>
+
+                    <div class="tribe-tags">
+                        <span class="tribe-tag">Settler community</span>
+                        <span class="tribe-tag">Benue–Congo language family</span>
+                        <span class="tribe-tag">Post-colonial migration</span>
+                        <span class="tribe-tag">Southern fringe</span>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>Tiv settlers began arriving on the southern margins of the Mambilla plateau in significant numbers during the mid-twentieth century, pushed northward by population pressure in the Benue valley and attracted by available farmland at the plateau's lower elevations. Unlike the more ancient populations of the highlands, Tiv communities on the plateau are settlers — though several generations of families have now been born here and regard the plateau as home.</p>
+                        <p>The Tiv bring with them a distinct cultural heritage rooted in the Benue valley: a tradition of intensive hoe cultivation, a strong clan identity system centred on the concept of <em>tar</em> (land and people as one), and vibrant oral arts including <em>kwagh-hir</em> puppet theatre traditions.</p>
+                        <div class="tribe-callout">
+                            <p>The integration of Tiv settler communities into the plateau's social fabric — and the management of land relations between settlers and indigenous groups — is an ongoing dimension of the Royal House's work as a mediating institution.</p>
+                        </div>
+                        <p>[Placeholder: add detail on specific Tiv settlement zones, the timeline of migration, major family lineages present, and the chieftaincy's management of land relationships.]</p>
+                    </div>
+                </div>
+
+                <!-- 8. OTHER GROUPS -->
+                <div class="tribe-entry reveal" id="other">
+                    <div class="tribe-header">
+                        <div class="tribe-badge badge-clay">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="15" r="1.4" fill="currentColor" stroke="none"/><circle cx="6" cy="15" r="1.4" fill="currentColor" stroke="none"/></svg>
+                        </div>
+                        <div class="tribe-title">
+                            <p class="eyebrow">The Broader Mosaic</p>
+                            <h2>Other Groups &amp; Communities</h2>
+                        </div>
+                    </div>
+
+                    <div class="tribe-body">
+                        <p>Beyond these major groups, the Mambilla plateau is home to a number of smaller ethnolinguistic communities — some indigenous to the highland, others whose presence reflects the plateau's history as a place of refuge, trade, and migration. These include the <strong>Kamkam</strong>, the <strong>Mvano</strong>, the <strong>Gembu town mixed community</strong> (a product of the colonial administrative centre drawing traders and craftspeople from across the north), and small communities of Hausa traders who have maintained market presences in plateau towns since at least the nineteenth century.</p>
+                        <p>In more recent decades, infrastructure development — the road connecting Gembu to Jalingo, tea estate employment, and access to education — has brought residents from across Taraba State and beyond, creating a layered contemporary population that sits alongside and interacts with the plateau's longer-established communities.</p>
+                        <p>[Placeholder: document each minor group with its own brief entry as research and community consultation provides more detail. This section is intended to grow over time.]</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COEXISTENCE BAND -->
+    <section class="bg-forest" style="margin-top:0;">
+        <div class="section-head center reveal" style="margin-bottom:2rem;">
+            <p class="eyebrow">What Holds the Plateau Together</p>
+            <h2>A shared geography, a shared future</h2>
+            <p style="margin-top:1.2rem; max-width:640px; margin-left:auto; margin-right:auto;">The Royal House does not govern any one of these groups in isolation. Its legitimacy rests on representing all of them — adjudicating between them when interests conflict, celebrating each of them when the calendar allows, and reminding the plateau that its diversity is its strength, not its problem.</p>
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+            <a href="palace-history.html" class="btn btn-primary reveal">Read the Palace History</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <svg class="crest" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs><clipPath id="ccF"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+                        <circle cx="24" cy="24" r="22" fill="#0E1A14"/>
+                        <g clip-path="url(#ccF)">
+                            <path d="M2 30 C10 24,18 29,24 24 C30 19,38 27,46 22 L46 48 L2 48 Z" fill="#4F7A5B"/>
+                            <path d="M2 35 C10 31,18 35,24 32 C30 29,38 34,46 30 L46 48 L2 48 Z" fill="#8AAE93" opacity="0.85"/>
+                        </g>
+                        <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+                        <circle cx="24" cy="12" r="2.6" fill="#E6CD8E"/>
+                        <path d="M24 6 L24 9 M24 15 L24 18 M17 12 L20 12 M28 12 L31 12" stroke="#E6CD8E" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                    <span class="logo-text">
+                        <strong>Mambilla Royal House</strong>
+                        <span>Gembu · Taraba State</span>
+                    </span>
+                </a>
+                <p>The traditional council and palace secretariat of the Mambilla chiefdom, Sardauna LGA, Taraba State, Nigeria.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="leadership.html">Leadership</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="tribes.html">Peoples</a></li>
+                    <li><a href="palace-history.html">Palace History</a></li>
+                    <li><a href="events.html">Calendar</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Palace</h4>
+                <ul>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Protocol Enquiries</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Reach Us</h4>
+                <ul>
+                    <li><a href="mailto:secretariat@mambillaroyal.org">secretariat@mambillaroyal.org</a></li>
+                    <li><a>Gembu, Taraba State</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="eyebrow">Alt. 1,600m · Gembu, Taraba State, Nigeria</p>
+            <p>&copy; 2026 Mambilla Royal House. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Highlight active tribe in sidebar on scroll
+        const entries = document.querySelectorAll('.tribe-entry');
+        const navLinks = document.querySelectorAll('.tribe-nav a');
+
+        const io = new IntersectionObserver((obs) => {
+            obs.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`.tribe-nav a[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-30% 0px -60% 0px' });
+
+        entries.forEach(e => io.observe(e));
+    </script>
+</body>
+</html>

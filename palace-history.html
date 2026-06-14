@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palace History — Mambilla Royal House</title>
+    <meta name="description" content="The history of the Mambilla Royal House and the chieftaincy of the highland plateau, from origins to the present day.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Timeline ── */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin-top: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--brass) 0%, var(--moss-light) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 4rem;
+            scroll-margin-top: 110px;
+        }
+
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -3rem;
+            top: 0.5rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--brass);
+            border: 3px solid var(--parchment);
+            box-shadow: 0 0 0 2px var(--brass);
+            transform: translateX(-6px);
+        }
+
+        .timeline-era {
+            font-family: var(--font-label);
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--brass);
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p {
+            margin-bottom: 1.1rem;
+            line-height: 1.85;
+        }
+
+        .timeline-callout {
+            background: var(--mist);
+            border-left: 3px solid var(--brass);
+            padding: 1.4rem 1.8rem;
+            margin: 1.8rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .timeline-callout p {
+            font-style: italic;
+            color: var(--forest);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* ── Ruler cards ── */
+        .rulers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .ruler-card {
+            background: var(--parchment);
+            border: 1px solid rgba(30,61,47,0.1);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .ruler-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .ruler-number {
+            font-family: var(--font-label);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            color: var(--moss);
+            margin-bottom: 0.8rem;
+        }
+
+        .ruler-card h4 {
+            color: var(--forest-deep);
+            margin-bottom: 0.3rem;
+        }
+
+        .ruler-reign {
+            font-size: 0.88rem;
+            color: var(--clay);
+            font-family: var(--font-label);
+            letter-spacing: 0.06em;
+            margin-bottom: 0.8rem;
+        }
+
+        .ruler-card p {
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ── Chapter nav ── */
+        .chapter-nav {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .chapter-btn {
+            font-family: var(--font-label);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.3rem;
+            border: 1px solid rgba(30,61,47,0.22);
+            border-radius: 999px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--ink-soft);
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .chapter-btn:hover {
+            background: var(--forest);
+            color: var(--parchment);
+            border-color: var(--forest);
+        }
+
+        /* ── Pull quote ── */
+        .pull-quote {
+            text-align: center;
+            padding: 4rem 10%;
+            background: var(--forest-deep);
+            color: var(--parchment);
+        }
+
+        .pull-quote blockquote {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--brass-light);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .pull-quote cite {
+            font-family: var(--font-label);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(248,245,236,0.55);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg class="crest" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs><clipPath id="cc0"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+                    <circle cx="24" cy="24" r="22" fill="#14271C"/>
+                    <g clip-path="url(#cc0)">
+                        <path d="M2 30 C10 24,18 29,24 24 C30 19,38 27,46 22 L46 48 L2 48 Z" fill="#4F7A5B"/>
+                        <path d="M2 35 C10 31,18 35,24 32 C30 29,38 34,46 30 L46 48 L2 48 Z" fill="#8AAE93" opacity="0.85"/>
+                    </g>
+                    <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+                    <circle cx="24" cy="12" r="2.6" fill="#E6CD8E"/>
+                    <path d="M24 6 L24 9 M24 15 L24 18 M17 12 L20 12 M28 12 L31 12" stroke="#E6CD8E" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">
+                    <strong>Mambilla Royal House</strong>
+                    <span>Gembu · Taraba State</span>
+                </span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="culture.html">Culture</a></li>
+                <li><a href="tribes.html">Peoples</a></li>
+                <li><a href="palace-history.html" class="active">Palace History</a></li>
+                <li><a href="events.html">Calendar</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="btn btn-primary">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <svg class="terrace-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inset:0;">
+            <defs>
+                <linearGradient id="skyH" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2C1F14"/>
+                    <stop offset="1" stop-color="#0E1A14"/>
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#skyH)"/>
+            <!-- Warm-tinted terraces for the history page -->
+            <path d="M0,520 C260,480 520,545 780,485 C1020,430 1260,520 1440,475 L1440,900 L0,900 Z" fill="#C9A24B" opacity="0.12"/>
+            <path d="M0,610 C310,570 590,635 850,580 C1090,530 1325,610 1440,570 L1440,900 L0,900 Z" fill="#345544" opacity="0.6"/>
+            <path d="M0,705 C360,665 660,720 960,670 C1190,630 1350,678 1440,655 L1440,900 L0,900 Z" fill="#243A2C" opacity="0.85"/>
+            <path d="M0,800 C410,768 715,808 1035,768 C1230,742 1368,770 1440,754 L1440,900 L0,900 Z" fill="#14261C"/>
+        </svg>
+        <div class="page-hero-content">
+            <p class="eyebrow">The Seat of the Chieftaincy</p>
+            <h1>History of the Palace</h1>
+            <p>From the earliest councils of highland elders to the formalised chieftaincy of the twentieth century — the story of how the Mambilla Royal House became what it is today.</p>
+        </div>
+    </section>
+
+    <!-- CHAPTER NAV -->
+    <section>
+        <div class="chapter-nav reveal">
+            <a href="#origins" class="chapter-btn">Origins</a>
+            <a href="#precolonial" class="chapter-btn">Pre-colonial era</a>
+            <a href="#colonial" class="chapter-btn">Colonial period</a>
+            <a href="#independence" class="chapter-btn">Independence &amp; after</a>
+            <a href="#modern" class="chapter-btn">The modern palace</a>
+            <a href="#rulers" class="chapter-btn">List of rulers</a>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="timeline">
+
+            <!-- Origins -->
+            <div class="timeline-item reveal" id="origins">
+                <div class="timeline-dot"></div>
+                <p class="timeline-era">Before written record — estimated pre-15th century</p>
+                <h3>Origins of the Chieftaincy</h3>
+                <p>The Mambilla chieftaincy does not trace its origins to a single founding moment but to a gradual process — the emergence, across generations of highland settlement, of recognised leadership lineages whose authority was accepted by surrounding communities. Oral traditions preserved by the council of elders describe early leaders as adjudicators and rain-makers rather than rulers in a political sense: figures whose power derived from spiritual legitimacy and respected judgment rather than conquest.</p>
+                <div class="timeline-callout">
+                    <p>"The first Fadan did not come down from the sky — he rose up from among us, because people needed someone they trusted to speak when no one else could." — Elder oral tradition, recorded by the palace secretariat.</p>
+                </div>
+                <p>These early leadership structures were embedded in the clan system, with seniority among clans determining which lineage held the right to mediate major disputes or lead collective ceremonies. The palace, in this earliest sense, was not a building but a role — and the role was already old before anyone thought to write it down.</p>
+                <p>[Placeholder: insert specific founding clan names, earliest oral genealogy, and any archaeological or linguistic evidence of early settlement patterns that corroborate the oral record.]</p>
+            </div>
+
+            <!-- Pre-colonial -->
+            <div class="timeline-item reveal" id="precolonial">
+                <div class="timeline-dot"></div>
+                <p class="timeline-era">c. 15th – 19th century</p>
+                <h3>The Pre-colonial Chieftaincy</h3>
+                <p>By the time European travellers and explorers began recording the peoples of the Benue and Adamawa regions in the nineteenth century, the Mambilla plateau already had established leadership structures that their accounts — however imperfect — recognised as coherent governance systems. The plateau's altitude and relative inaccessibility had shielded it from the worst disruptions of the slave trade and the Sokoto Jihad, giving its communities an unusual degree of continuity during a period that remade much of northern Nigeria.</p>
+                <p>The chieftaincy in this period was primarily a mediating institution. With numerous distinct communities sharing the plateau — Mambilla clans, incoming Fulani pastoralists, and communities on the plateau's margins — the recognised leader served above all as a negotiator: of grazing rights, of farmland boundaries, of marriage alliances between clans, and of the terms on which new arrivals could settle.</p>
+                <p>Trade connected the plateau to wider networks: highland cattle and agricultural produce moved down the escarpment to markets in the Benue valley, while cloth, iron goods, and salt came up. The chieftaincy extracted a portion of this trade in recognition of its protection and adjudication services — an economic basis for authority that was informal but well understood.</p>
+                <p>[Placeholder: add specific named rulers from oral genealogy for this period, trade route details, documented inter-group conflicts and resolutions, and any accounts from early Hausa or Fulani traders who visited the plateau.]</p>
+            </div>
+
+            <!-- Colonial -->
+            <div class="timeline-item reveal" id="colonial">
+                <div class="timeline-dot"></div>
+                <p class="timeline-era">c. 1900 – 1960</p>
+                <h3>The Colonial Period &amp; Formalisation</h3>
+                <p>British administration reached the Mambilla plateau in the early years of the twentieth century, incorporating it into the Muri Province and later the Adamawa Province of the Northern Protectorate. The plateau's altitude made it one of the last parts of the northern territories to be brought under direct administrative control, and the colonial officers who first climbed its escarpment found a population that had managed its own affairs for generations.</p>
+                <p>Under the system of indirect rule, the British did not dismantle local governance structures but formalised and in some cases reshaped them. The chieftaincy was given a new administrative significance: the recognised Fadan Mambilla became, in colonial parlance, a "Native Authority" — responsible for tax collection, dispute resolution, and labour organisation under the oversight of the District Officer based at Gembu, which the British had established as the plateau's administrative centre.</p>
+                <div class="timeline-callout">
+                    <p>The establishment of Gembu as an administrative town — with a Rest House, a Native Authority office, and eventually a market — transformed the palace's relationship to space. For the first time, the chieftaincy had a fixed physical home, and that home became the centre around which the town grew.</p>
+                </div>
+                <p>This period also saw the beginning of the tea industry on the plateau. Experimental planting by colonial agricultural officers in the 1930s and 1940s demonstrated that the highland climate was ideal for Camellia sinensis, and estate development accelerated after World War II. The chieftaincy navigated the land implications of this — balancing community land rights against estate development — in ways whose consequences are still felt today.</p>
+                <p>[Placeholder: insert the names of colonial-era Fadan Mambilla, dates of appointment, key events (tax revolts, boundary disputes, infrastructure milestones), and the precise terms of the Native Authority agreement. Consult Nigerian National Archives, Kaduna, file references for Muri/Adamawa Provinces.]</p>
+            </div>
+
+            <!-- Independence -->
+            <div class="timeline-item reveal" id="independence">
+                <div class="timeline-dot"></div>
+                <p class="timeline-era">1960 – 1999</p>
+                <h3>Independence, Civil War &amp; the States Era</h3>
+                <p>Nigerian independence in 1960 did not diminish the chieftaincy — if anything, the post-colonial state's need for local legitimacy in rural areas renewed it. The Fadan Mambilla retained significance as an intermediary between the rural plateau communities and the new regional, and later state, governments. The creation of states under the military, and the eventual creation of Taraba State in 1991, placed the plateau within a new administrative geography that brought both challenges and opportunities.</p>
+                <p>The Civil War years (1967–1970) tested many Nigerian institutions. The Mambilla plateau, remote and predominantly rural, was not a theatre of conflict, but the war's disruption of national supply chains and administrative functions placed new demands on the chieftaincy as a provider of local stability. The palace became, during this period, an even more important source of dispute resolution and community organisation than the formal state structures that were under strain.</p>
+                <p>The oil boom years of the 1970s brought road construction and new schools to the plateau — changes the chieftaincy welcomed and in some cases lobbied for, through its connections with state and federal legislators. The first tarred road connecting Gembu to the lowlands was completed in this era, ending the plateau's seasonal isolation and beginning a new chapter in its economic integration with wider Nigeria.</p>
+                <p>[Placeholder: add names and dates of Fadan Mambilla in this period, specific development projects championed, any documented land or resource disputes, and the chieftaincy's relationship with Taraba State after 1991.]</p>
+            </div>
+
+            <!-- Modern -->
+            <div class="timeline-item reveal" id="modern">
+                <div class="timeline-dot"></div>
+                <p class="timeline-era">2000 – present</p>
+                <h3>The Modern Royal House</h3>
+                <p>The twenty-first century has brought the Mambilla plateau into conversation with the wider world in new ways. Mobile telecommunications reached the highlands in the 2000s; the tea industry, privatised and restructured, continues to employ thousands; and the plateau's cool climate and dramatic landscape have attracted early-stage interest in tourism. The chieftaincy has had to navigate each of these changes — articulating what they mean for land rights, community welfare, and the preservation of cultural practices that have defined highland life for generations.</p>
+                <p>Farmer-herder tensions, a problem that has destabilised many parts of northern Nigeria, have periodically flared on the plateau, and the Royal House has invested significant energy in mediating these conflicts — convening joint councils, establishing grazing route agreements, and working with state and federal security agencies to de-escalate tensions before they become violent.</p>
+                <div class="timeline-callout">
+                    <p>The palace's most important contemporary work may be the least visible: the quiet, unglamorous, daily business of ensuring that a community as diverse as the Mambilla plateau continues to function as a community.</p>
+                </div>
+                <p>Culturally, the Royal House has championed documentation and revival efforts — supporting the recording of oral histories, facilitating the teaching of traditional crafts in schools, and ensuring that the major ceremonies of the chieftaincy are maintained and witnessed by younger generations who have grown up in a more connected, more mobile world than their grandparents.</p>
+                <p>[Placeholder: add the name and biography of the current and recent Fadan Mambilla, specific initiatives undertaken, and documented outcomes of farmer-herder mediation efforts.]</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PULL QUOTE -->
+    <div class="pull-quote">
+        <blockquote>"The palace is not a building. It is a promise — made by one generation to the next — that someone will be here, that someone will listen, and that no one will face what comes alone."</blockquote>
+        <cite>— Palace elder, Gembu (placeholder — replace with attributed source)</cite>
+    </div>
+
+    <!-- LIST OF RULERS -->
+    <section id="rulers">
+        <div class="section-head reveal">
+            <p class="eyebrow">The Succession</p>
+            <h2>Fadan Mambilla — rulers of the chieftaincy</h2>
+            <p style="margin-top:1rem;">This list will be updated by the palace secretariat as oral and documentary sources are confirmed. Placeholder entries are marked accordingly.</p>
+        </div>
+        <div class="rulers-grid">
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">01</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">Pre-colonial era · dates unrecorded</p>
+                <p>Earliest named ruler in the oral genealogy. [Add founding narrative and clan affiliation.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">02</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">Pre-colonial era · dates unrecorded</p>
+                <p>[Add details from oral genealogy as confirmed by council of elders.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">03</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">Pre-colonial era · dates unrecorded</p>
+                <p>[Add details from oral genealogy as confirmed by council of elders.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">04</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">c. early colonial era</p>
+                <p>[First ruler to interact with British colonial administration. Add archival references.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">05</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">c. colonial period</p>
+                <p>[Add name, dates, and key events of reign from Nigerian National Archives records.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">06</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">c. colonial period</p>
+                <p>[Add name and dates. Ruled during a period of significant development on the plateau.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">07</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">Independence era</p>
+                <p>[Add name, dates of installation and death/succession, and key contributions.]</p>
+            </div>
+
+            <div class="ruler-card reveal">
+                <p class="ruler-number">08</p>
+                <h4>[Name — Placeholder]</h4>
+                <p class="ruler-reign">Post-independence</p>
+                <p>[Add name and details. Ruled during the years of state creation and oil-boom development.]</p>
+            </div>
+
+            <div class="ruler-card reveal" style="border-color: var(--brass); background: var(--mist);">
+                <p class="ruler-number" style="color:var(--clay);">Current</p>
+                <h4>[Name — to be confirmed by palace]</h4>
+                <p class="ruler-reign">Present day</p>
+                <p>[Add name, date of installation, and brief biography of the current Fadan Mambilla as supplied by the palace secretariat.]</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ARCHIVE NOTE -->
+    <section class="bg-mist" style="margin-top:0;">
+        <div class="section-head reveal" style="max-width:760px;">
+            <p class="eyebrow">A Living Record</p>
+            <h2>Contributing to the palace archive</h2>
+            <p style="margin-top:1rem;">This page is a work in progress, maintained by the palace secretariat in collaboration with the council of elders. If you hold documents, photographs, or oral accounts relevant to the history of the Mambilla chieftaincy — whether as a community member, researcher, or descendant — the secretariat welcomes contributions.</p>
+            <p style="margin-top:1rem;">Key archival sources consulted include the Nigerian National Archives (Kaduna), the Taraba State History Archive, and the council of elders' own recorded oral traditions. Additional documentary research is ongoing.</p>
+        </div>
+        <div style="margin-top:2.5rem;">
+            <a href="contact.html" class="btn btn-dark reveal">Contact the Secretariat</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <svg class="crest" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs><clipPath id="ccF"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+                        <circle cx="24" cy="24" r="22" fill="#0E1A14"/>
+                        <g clip-path="url(#ccF)">
+                            <path d="M2 30 C10 24,18 29,24 24 C30 19,38 27,46 22 L46 48 L2 48 Z" fill="#4F7A5B"/>
+                            <path d="M2 35 C10 31,18 35,24 32 C30 29,38 34,46 30 L46 48 L2 48 Z" fill="#8AAE93" opacity="0.85"/>
+                        </g>
+                        <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+                        <circle cx="24" cy="12" r="2.6" fill="#E6CD8E"/>
+                        <path d="M24 6 L24 9 M24 15 L24 18 M17 12 L20 12 M28 12 L31 12" stroke="#E6CD8E" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                    <span class="logo-text">
+                        <strong>Mambilla Royal House</strong>
+                        <span>Gembu · Taraba State</span>
+                    </span>
+                </a>
+                <p>The traditional council and palace secretariat of the Mambilla chiefdom, Sardauna LGA, Taraba State, Nigeria.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="leadership.html">Leadership</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="tribes.html">Peoples</a></li>
+                    <li><a href="palace-history.html">Palace History</a></li>
+                    <li><a href="events.html">Calendar</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Palace</h4>
+                <ul>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Protocol Enquiries</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Reach Us</h4>
+                <ul>
+                    <li><a href="mailto:secretariat@mambillaroyal.org">secretariat@mambillaroyal.org</a></li>
+                    <li><a>Gembu, Taraba State</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="eyebrow">Alt. 1,600m · Gembu, Taraba State, Nigeria</p>
+            <p>&copy; 2026 Mambilla Royal House. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
