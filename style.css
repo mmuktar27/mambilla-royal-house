@@ -97,7 +97,31 @@ img, svg { display: block; max-width: 100%; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+.slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
 
+/* Dark overlay so text stays readable over any photo */
+.slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(14, 26, 20, 0.72) 0%,
+        rgba(14, 26, 20, 0.35) 60%,
+        rgba(14, 26, 20, 0.2) 100%
+    );
+    z-index: 2;
+}
+
+/* Make sure text sits above the overlay */
+.slide-content { z-index: 3; }
 /* ======================================================================
    HEADER / NAVIGATION
    ====================================================================== */
@@ -801,7 +825,18 @@ footer {
 
 .footer-bottom .eyebrow { margin-bottom: 0; color: rgba(248,245,236,0.5); }
 .footer-bottom .eyebrow::before { background: rgba(248,245,236,0.3); }
-
+.gallery-label { z-index: 2; }
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(14, 26, 20, 0.65) 0%,
+        transparent 50%
+    );
+    z-index: 1;
+}
 /* ======================================================================
    RESPONSIVE NAV
    ====================================================================== */
