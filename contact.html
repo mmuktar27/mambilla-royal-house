@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Mambilla Royal House</title>
+    <meta name="description" content="Contact the Mambilla Royal House palace secretariat for protocol enquiries, partnerships, and visit planning.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Contact page extras ── */
+        .contact-section {
+            background: var(--forest);
+            padding: 6.5rem 5%;
+        }
+
+        .contact-section-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* Info cards row */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .contact-card {
+            background: rgba(248, 245, 236, 0.06);
+            border: 1px solid rgba(248, 245, 236, 0.14);
+            border-radius: var(--radius);
+            padding: 2.2rem 2rem;
+            transition: all 0.35s cubic-bezier(.22,.61,.36,1);
+        }
+
+        .contact-card:hover {
+            background: rgba(201, 162, 75, 0.14);
+            border-color: var(--brass);
+            transform: translateY(-5px);
+        }
+
+        .contact-card .card-icon {
+            width: 36px;
+            height: 36px;
+            color: var(--brass-light);
+            margin-bottom: 1.4rem;
+        }
+
+        .contact-card h4 {
+            color: var(--parchment);
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: rgba(248, 245, 236, 0.72);
+            font-size: 0.93rem;
+            line-height: 1.7;
+            text-decoration: none;
+            transition: color 0.25s;
+            display: block;
+        }
+
+        .contact-card a:hover { color: var(--brass-light); }
+
+        /* Form + map grid */
+        .contact-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .contact-main { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        /* Form styles */
+        .contact-form-wrap .form-head {
+            margin-bottom: 2.4rem;
+        }
+
+        .contact-form-wrap .form-head h2 {
+            color: var(--parchment);
+            margin-bottom: 0.7rem;
+        }
+
+        .contact-form-wrap .form-head p {
+            color: rgba(248, 245, 236, 0.72);
+        }
+
+        .form-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        @media (max-width: 560px) { .form-two-col { grid-template-columns: 1fr; } }
+
+        .form-row {
+            margin-bottom: 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-row label {
+            font-family: var(--font-label);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--brass-light);
+        }
+
+        .form-row input,
+        .form-row textarea,
+        .form-row select {
+            background: rgba(248, 245, 236, 0.06);
+            border: 1px solid rgba(248, 245, 236, 0.18);
+            border-radius: var(--radius);
+            padding: 0.9rem 1rem;
+            color: var(--parchment);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            width: 100%;
+            transition: border-color 0.25s, background 0.25s;
+            appearance: none;
+        }
+
+        .form-row input:focus,
+        .form-row textarea:focus,
+        .form-row select:focus {
+            outline: none;
+            border-color: var(--brass);
+            background: rgba(248, 245, 236, 0.1);
+        }
+
+        .form-row input::placeholder,
+        .form-row textarea::placeholder { color: rgba(248, 245, 236, 0.35); }
+
+        .form-row select option { background: var(--forest-deep); color: var(--parchment); }
+
+        .form-row textarea { resize: vertical; min-height: 140px; }
+
+        .form-submit {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .form-note {
+            font-size: 0.82rem;
+            color: rgba(248, 245, 236, 0.45);
+            font-family: var(--font-label);
+            letter-spacing: 0.06em;
+        }
+
+        /* Success state */
+        .form-success {
+            display: none;
+            background: rgba(79, 122, 91, 0.25);
+            border: 1px solid var(--moss);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.8rem;
+            margin-top: 1.4rem;
+            color: var(--parchment);
+            font-size: 0.95rem;
+        }
+
+        /* Right side — location + visiting info */
+        .contact-info-wrap .info-head {
+            margin-bottom: 2.4rem;
+        }
+
+        .contact-info-wrap .info-head h2 {
+            color: var(--parchment);
+            margin-bottom: 0.7rem;
+        }
+
+        .contact-info-wrap .info-head p {
+            color: rgba(248, 245, 236, 0.72);
+        }
+
+        /* Map embed placeholder */
+        .map-embed {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(248, 245, 236, 0.14);
+            margin-bottom: 2.4rem;
+            background: var(--forest-deep);
+            position: relative;
+        }
+
+        .map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Visit info blocks */
+        .visit-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+        }
+
+        .visit-block {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .visit-block .vb-icon {
+            width: 22px;
+            height: 22px;
+            color: var(--brass-light);
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .visit-block h4 {
+            color: var(--parchment);
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .visit-block p {
+            color: rgba(248, 245, 236, 0.68);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        /* Protocol note band */
+        .protocol-band {
+            background: rgba(201, 162, 75, 0.1);
+            border-top: 1px solid rgba(201, 162, 75, 0.25);
+            border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+            padding: 2.4rem 0;
+            margin: 0 0 0 0;
+        }
+
+        .protocol-band-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.6rem;
+        }
+
+        .protocol-band .pb-icon {
+            width: 28px;
+            height: 28px;
+            color: var(--brass-light);
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .protocol-band h4 { color: var(--parchment); margin-bottom: 0.4rem; }
+        .protocol-band p { color: rgba(248, 245, 236, 0.72); font-size: 0.93rem; max-width: 760px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <nav>
+            <a href="index.html" class="logo">
+                <svg class="crest" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs><clipPath id="cc0"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+                    <circle cx="24" cy="24" r="22" fill="#14271C"/>
+                    <g clip-path="url(#cc0)">
+                        <path d="M2 30 C10 24,18 29,24 24 C30 19,38 27,46 22 L46 48 L2 48 Z" fill="#4F7A5B"/>
+                        <path d="M2 35 C10 31,18 35,24 32 C30 29,38 34,46 30 L46 48 L2 48 Z" fill="#8AAE93" opacity="0.85"/>
+                    </g>
+                    <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+                    <circle cx="24" cy="12" r="2.6" fill="#E6CD8E"/>
+                    <path d="M24 6 L24 9 M24 15 L24 18 M17 12 L20 12 M28 12 L31 12" stroke="#E6CD8E" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">
+                    <strong>Mambilla Royal House</strong>
+                    <span>Gembu · Taraba State</span>
+                </span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="culture.html">Culture</a></li>
+                <li><a href="tribes.html">Peoples</a></li>
+                <li><a href="palace-history.html">Palace History</a></li>
+                <li><a href="events.html">Calendar</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="btn btn-primary active">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <svg class="terrace-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;inset:0;">
+            <defs>
+                <linearGradient id="skyCt" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1E2E24"/>
+                    <stop offset="1" stop-color="#0E1A14"/>
+                </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#skyCt)"/>
+            <path d="M0,520 C260,480 520,545 780,485 C1020,430 1260,520 1440,475 L1440,900 L0,900 Z"
+                  fill="#C9A24B" opacity="0.1"/>
+            <path d="M0,615 C310,575 590,635 850,580 C1090,530 1325,610 1440,570 L1440,900 L0,900 Z"
+                  fill="#2C4A39" opacity="0.65"/>
+            <path d="M0,710 C360,670 660,720 960,670 C1190,630 1350,678 1440,655 L1440,900 L0,900 Z"
+                  fill="#1E3426" opacity="0.85"/>
+            <path d="M0,800 C410,768 715,808 1035,768 C1230,742 1368,770 1440,754 L1440,900 L0,900 Z"
+                  fill="#14261C"/>
+        </svg>
+        <div class="page-hero-content">
+            <p class="eyebrow">Palace Secretariat</p>
+            <h1>Get in Touch</h1>
+            <p>For protocol enquiries, media requests, partnerships, or planning a visit to the plateau — the palace secretariat is ready to assist.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT CARDS ROW -->
+    <div class="contact-section" style="padding-bottom: 0;">
+        <div class="contact-section-inner">
+            <div class="contact-cards">
+
+                <div class="contact-card reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <h4>Email</h4>
+                    <a href="mailto:secretariat@mambillaroyal.org">secretariat@mambillaroyal.org</a>
+                    <a href="mailto:protocol@mambillaroyal.org">protocol@mambillaroyal.org</a>
+                </div>
+
+                <div class="contact-card reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 5.55 5.55l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/>
+                    </svg>
+                    <h4>Phone</h4>
+                    <a href="tel:+234">+234 (0) XXX XXX XXXX</a>
+                    <p style="margin-top:0.4rem; font-size:0.82rem; opacity:0.6;">Mon – Fri · 9 AM – 5 PM WAT</p>
+                </div>
+
+                <div class="contact-card reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <h4>Location</h4>
+                    <p>Palace Secretariat<br>Gembu, Sardauna LGA<br>Taraba State, Nigeria</p>
+                </div>
+
+                <div class="contact-card reveal">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <h4>Response Time</h4>
+                    <p>General enquiries within <strong style="color:var(--brass-light);">3 working days.</strong><br>
+                       Protocol & official matters within <strong style="color:var(--brass-light);">7 working days.</strong></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PROTOCOL BAND -->
+    <div class="contact-section protocol-band" style="background:transparent; padding:0;">
+        <div class="protocol-band" style="background: rgba(201,162,75,0.08); border-color: rgba(201,162,75,0.2);">
+            <div class="protocol-band-inner">
+                <svg class="pb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <div>
+                    <h4>Protocol Note</h4>
+                    <p>All requests for an audience with the Fadan Mambilla or members of the royal council must be submitted in writing to the palace secretariat at least <strong style="color:var(--brass-light);">14 days in advance.</strong> Please state the purpose of your visit and your organisation clearly. The secretariat will respond with available dates and any specific requirements.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTACT SECTION — Form + Map -->
+    <div class="contact-section">
+        <div class="contact-section-inner">
+            <div class="contact-main">
+
+                <!-- LEFT — FORM -->
+                <div class="contact-form-wrap reveal">
+                    <div class="form-head">
+                        <p class="eyebrow" style="color:var(--brass-light);">Send a Message</p>
+                        <h2>Write to the Secretariat</h2>
+                        <p>Fill in the form below and a member of the secretariat will get back to you.</p>
+                    </div>
+
+                    <form id="contactForm" novalidate>
+
+                        <div class="form-two-col">
+                            <div class="form-row">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName"
+                                       placeholder="Your first name" required>
+                            </div>
+                            <div class="form-row">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName"
+                                       placeholder="Your last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="+234 (0) XXX XXX XXXX">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="organisation">Organisation / Title</label>
+                            <input type="text" id="organisation" name="organisation"
+                                   placeholder="Your organisation or title (if applicable)">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="enquiryType">Nature of Enquiry *</label>
+                            <select id="enquiryType" name="enquiryType" required>
+                                <option value="" disabled selected>Select an enquiry type</option>
+                                <option value="protocol">Protocol &amp; Audience Request</option>
+                                <option value="media">Media &amp; Press</option>
+                                <option value="partnership">Partnership &amp; Development</option>
+                                <option value="visit">Visit Planning</option>
+                                <option value="culture">Cultural &amp; Heritage Research</option>
+                                <option value="events">Events &amp; Calendar</option>
+                                <option value="general">General Enquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message"
+                                      placeholder="Please describe your enquiry in as much detail as possible..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-primary">
+                                Send Message
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2.2"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"/>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                </svg>
+                            </button>
+                            <span class="form-note">* Required fields</span>
+                        </div>
+
+                        <div class="form-success" id="formSuccess">
+                            ✓ &nbsp;Your message has been received. The secretariat will respond within 3 working days.
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- RIGHT — MAP + VISIT INFO -->
+                <div class="contact-info-wrap reveal">
+                    <div class="info-head">
+                        <p class="eyebrow" style="color:var(--brass-light);">Find Us</p>
+                        <h2>The Palace, Gembu</h2>
+                        <p>Gembu is the administrative capital of Sardauna LGA, Taraba State, situated at approximately 1,600m above sea level on the Mambilla plateau.</p>
+                    </div>
+
+                    <!-- Google Maps embed — Gembu, Taraba State -->
+                    <div class="map-embed">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63241.42!2d11.8667!3d6.7000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10548b4f4f4f4f4f%3A0x0!2sGembu%2C+Taraba+State%2C+Nigeria!5e0!3m2!1sen!2sng!4v1620000000000!5m2!1sen!2sng"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Map showing Gembu, Taraba State">
+                        </iframe>
+                    </div>
+
+                    <div class="visit-blocks">
+
+                        <div class="visit-block">
+                            <svg class="vb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                            <div>
+                                <h4>Getting to Gembu</h4>
+                                <p>Gembu is accessible by road from Jalingo (approx. 5–6 hours) via the Sardauna road. The final section climbs the plateau escarpment — a 4WD vehicle is recommended during the rainy season (May–October).</p>
+                            </div>
+                        </div>
+
+                        <div class="visit-block">
+                            <svg class="vb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <div>
+                                <h4>Best Time to Visit</h4>
+                                <p>November to April (dry season) offers the most comfortable travel conditions. June and August are ideal for attending the Heritage Festival and Development Summit respectively.</p>
+                            </div>
+                        </div>
+
+                        <div class="visit-block">
+                            <svg class="vb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <div>
+                                <h4>Accommodation</h4>
+                                <p>Several guesthouses and hotels operate in Gembu town. The secretariat can provide a list of recommended options on request — mention this when you write to us.</p>
+                            </div>
+                        </div>
+
+                        <div class="visit-block">
+                            <svg class="vb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <div>
+                                <h4>Secretariat Hours</h4>
+                                <p>Monday – Friday: 9:00 AM – 5:00 PM WAT<br>
+                                   Saturday: 10:00 AM – 1:00 PM WAT<br>
+                                   Sunday & Public Holidays: Closed</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <svg class="crest" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs><clipPath id="ccF"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+                        <circle cx="24" cy="24" r="22" fill="#0E1A14"/>
+                        <g clip-path="url(#ccF)">
+                            <path d="M2 30 C10 24,18 29,24 24 C30 19,38 27,46 22 L46 48 L2 48 Z" fill="#4F7A5B"/>
+                            <path d="M2 35 C10 31,18 35,24 32 C30 29,38 34,46 30 L46 48 L2 48 Z" fill="#8AAE93" opacity="0.85"/>
+                        </g>
+                        <circle cx="24" cy="24" r="22" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+                        <circle cx="24" cy="12" r="2.6" fill="#E6CD8E"/>
+                        <path d="M24 6 L24 9 M24 15 L24 18 M17 12 L20 12 M28 12 L31 12"
+                              stroke="#E6CD8E" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                    <span class="logo-text">
+                        <strong>Mambilla Royal House</strong>
+                        <span>Gembu · Taraba State</span>
+                    </span>
+                </a>
+                <p>The traditional council and palace secretariat of the Mambilla chiefdom, Sardauna LGA, Taraba State, Nigeria.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="leadership.html">Leadership</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="tribes.html">Peoples</a></li>
+                    <li><a href="palace-history.html">Palace History</a></li>
+                    <li><a href="events.html">Calendar</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Palace</h4>
+                <ul>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html">Protocol Enquiries</a></li>
+                    <li><a href="contact.html">Visits</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Reach Us</h4>
+                <ul>
+                    <li><a href="mailto:secretariat@mambillaroyal.org">secretariat@mambillaroyal.org</a></li>
+                    <li><a href="mailto:protocol@mambillaroyal.org">protocol@mambillaroyal.org</a></li>
+                    <li><a>Gembu, Taraba State</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="eyebrow">Alt. 1,600m · Gembu, Taraba State, Nigeria</p>
+            <p>&copy; 2026 Mambilla Royal House. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple form demo handler — replace with a real backend or Formspree later
+        const form = document.getElementById('contactForm');
+        const success = document.getElementById('formSuccess');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Basic validation
+            const required = form.querySelectorAll('[required]');
+            let valid = true;
+            required.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#B5764F';
+                    valid = false;
+                } else {
+                    field.style.borderColor = '';
+                }
+            });
+
+            if (!valid) return;
+
+            // Simulate submission
+            const btn = form.querySelector('button[type="submit"]');
+            btn.textContent = 'Sending…';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                success.style.display = 'block';
+                form.reset();
+                btn.textContent = 'Send Message';
+                btn.disabled = false;
+                success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 1200);
+        });
+
+        // Clear red border on input
+        form.querySelectorAll('input, textarea, select').forEach(field => {
+            field.addEventListener('input', () => {
+                field.style.borderColor = '';
+            });
+        });
+    </script>
+</body>
+</html>
